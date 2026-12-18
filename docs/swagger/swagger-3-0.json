@@ -32470,9 +32470,6 @@
       "InvoiceLineItemResponse": {
         "type": "object",
         "properties": {
-          "quantity_display": {
-            "type": "string"
-          },
           "adjusted_entitlement_quantity": {
             "type": "string",
             "description": "adjusted_entitlement_quantity is the entitlement-covered portion deducted from raw usage.\nNil when no entitlement was applied. Raw usage = Quantity + AdjustedEntitlementQuantity."
@@ -32580,6 +32577,9 @@
             "type": "string"
           },
           "quantity": {
+            "type": "string"
+          },
+          "quantity_display": {
             "type": "string"
           },
           "status": {
@@ -39933,12 +39933,22 @@
       "UsageAnalyticPoint": {
         "type": "object",
         "properties": {
+          "allocated_commitment_cost": {
+            "type": "string",
+            "description": "AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost."
+          },
           "buckets": {
             "type": "array",
             "description": "Buckets lists every commitment bucket this (possibly rolled-up) window\noverlaps \u2014 only populated when BreakdownBucket=true and the line item has\nCommitmentTimeBuckets. A coarse window can overlap more than one bucket, and\nonly partially, so this is a list. Empty when the window touches no bucket.\nIt is an informational HINT only: the point's single cost/computed_* totals\nmix all overlapped buckets and out-of-bucket time and CANNOT be split per\nbucket \u2014 read bucket_summaries for exact per-bucket cost.",
             "items": {
               "$ref": "#/components/schemas/PointBucket"
             }
+          },
+          "committed_amount": {
+            "type": "string"
+          },
+          "committed_quantity": {
+            "type": "string"
           },
           "computed_commitment_utilized_amount": {
             "type": "string",
@@ -39977,6 +39987,12 @@
           "timestamp": {
             "type": "string"
           },
+          "unused_amount": {
+            "type": "string"
+          },
+          "unused_quantity": {
+            "type": "string"
+          },
           "usage": {
             "type": "string"
           }
@@ -39985,9 +40001,6 @@
       "UsageBreakdownItem": {
         "type": "object",
         "properties": {
-          "usage_display": {
-            "type": "string"
-          },
           "cost": {
             "type": "string",
             "description": "cost is the cost attributed to this group for the line item"
@@ -40010,6 +40023,9 @@
           "usage": {
             "type": "string",
             "description": "usage is the total usage amount from this group (optional, for additional context)"
+          },
+          "usage_display": {
+            "type": "string"
           }
         }
       },
@@ -42555,9 +42571,19 @@
       "types.CommitmentInfo": {
         "type": "object",
         "properties": {
+          "allocated_commitment_cost": {
+            "type": "string",
+            "description": "AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost."
+          },
           "amount": {
             "type": "string",
             "description": "Amount is the commitment amount (v1), or computed_commitment_utilized_amount + computed_true_up_amount (v2)."
+          },
+          "committed_amount": {
+            "type": "string"
+          },
+          "committed_quantity": {
+            "type": "string"
           },
           "computed_commitment_utilized_amount": {
             "type": "string"
@@ -42597,6 +42623,12 @@
           },
           "type": {
             "$ref": "#/components/schemas/types.CommitmentType"
+          },
+          "unused_amount": {
+            "type": "string"
+          },
+          "unused_quantity": {
+            "type": "string"
           }
         },
         "x-speakeasy-name-override": "CommitmentInfo"

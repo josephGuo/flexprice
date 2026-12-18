@@ -30561,9 +30561,6 @@ const docTemplate = `{
         "InvoiceLineItemResponse": {
             "type": "object",
             "properties": {
-                "quantity_display": {
-                    "type": "string"
-                },
                 "adjusted_entitlement_quantity": {
                     "description": "adjusted_entitlement_quantity is the entitlement-covered portion deducted from raw usage.\nNil when no entitlement was applied. Raw usage = Quantity + AdjustedEntitlementQuantity.",
                     "type": "string"
@@ -30678,6 +30675,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "quantity": {
+                    "type": "string"
+                },
+                "quantity_display": {
                     "type": "string"
                 },
                 "status": {
@@ -38569,12 +38569,22 @@ const docTemplate = `{
         "UsageAnalyticPoint": {
             "type": "object",
             "properties": {
+                "allocated_commitment_cost": {
+                    "description": "AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost.",
+                    "type": "string"
+                },
                 "buckets": {
                     "description": "Buckets lists every commitment bucket this (possibly rolled-up) window\noverlaps — only populated when BreakdownBucket=true and the line item has\nCommitmentTimeBuckets. A coarse window can overlap more than one bucket, and\nonly partially, so this is a list. Empty when the window touches no bucket.\nIt is an informational HINT only: the point's single cost/computed_* totals\nmix all overlapped buckets and out-of-bucket time and CANNOT be split per\nbucket — read bucket_summaries for exact per-bucket cost.",
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/PointBucket"
                     }
+                },
+                "committed_amount": {
+                    "type": "string"
+                },
+                "committed_quantity": {
+                    "type": "string"
                 },
                 "computed_commitment_utilized_amount": {
                     "description": "Commitment breakdown (only populated for windowed commitments)",
@@ -38613,6 +38623,12 @@ const docTemplate = `{
                 "timestamp": {
                     "type": "string"
                 },
+                "unused_amount": {
+                    "type": "string"
+                },
+                "unused_quantity": {
+                    "type": "string"
+                },
                 "usage": {
                     "type": "string"
                 }
@@ -38621,9 +38637,6 @@ const docTemplate = `{
         "UsageBreakdownItem": {
             "type": "object",
             "properties": {
-                "usage_display": {
-                    "type": "string"
-                },
                 "cost": {
                     "description": "cost is the cost attributed to this group for the line item",
                     "type": "string"
@@ -38645,6 +38658,9 @@ const docTemplate = `{
                 },
                 "usage": {
                     "description": "usage is the total usage amount from this group (optional, for additional context)",
+                    "type": "string"
+                },
+                "usage_display": {
                     "type": "string"
                 }
             }
@@ -41150,8 +41166,18 @@ const docTemplate = `{
         "types.CommitmentInfo": {
             "type": "object",
             "properties": {
+                "allocated_commitment_cost": {
+                    "description": "AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost.",
+                    "type": "string"
+                },
                 "amount": {
                     "description": "Amount is the commitment amount (v1), or computed_commitment_utilized_amount + computed_true_up_amount (v2).",
+                    "type": "string"
+                },
+                "committed_amount": {
+                    "type": "string"
+                },
+                "committed_quantity": {
                     "type": "string"
                 },
                 "computed_commitment_utilized_amount": {
@@ -41192,6 +41218,12 @@ const docTemplate = `{
                 },
                 "type": {
                     "$ref": "#/definitions/types.CommitmentType"
+                },
+                "unused_amount": {
+                    "type": "string"
+                },
+                "unused_quantity": {
+                    "type": "string"
                 }
             }
         },
